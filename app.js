@@ -1,21 +1,19 @@
 function checkLogin(inputPassword, storedPassword, userRole) {
-    // LỖI: Sử dụng so sánh lỏng lẻo ==
-    if (inputPassword == storedPassword) {
-        console.log("Đăng nhập thành công!");
-        
-        // LỖI: Logic lồng nhau quá phức tạp
-        if (userRole == "admin") {
-            console.log("Chào mừng quản trị viên.");
-        } else {
-            if (userRole == "editor") {
-                console.log("Chào mừng biên tập viên.");
-            } else {
-                console.log("Chào mừng thành viên.");
-            }
-        }
-    } else {
-        console.log("Mật khẩu sai!");
+
+     // 1. Kiểm tra mật khẩu
+    if (inputPassword !== storedPassword) {
+        return "Mật khẩu sai!";
     }
+
+    // 2. Kiểm tra quyền người dùng
+    const message = userRole === "admin"
+        ? "Chào mừng quản trị viên."
+        : userRole === "editor"
+            ? "Chào mừng biên tập viên."
+            : "Chào mừng thành viên.";
+
+    return "Đăng nhập thành công! " + message;
+
 }
 
 // Thử thách: Hệ thống bị lỗi khi chạy dòng dưới đây:
